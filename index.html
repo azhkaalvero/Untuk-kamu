@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Pacifico&display=swap" rel="stylesheet">
+  <style>
+    :root { --pink-bg: #fff0f3; --pink-main: #ff758c; --white: #ffffff; }
+    
+    body { 
+      margin: 0; padding: 0; font-family: 'Poppins', sans-serif; 
+      background: var(--pink-bg); overflow: hidden; height: 100vh;
+    }
+
+    /* Container Utama */
+    .story-container { height: 100vh; width: 100vw; position: relative; }
+
+    /* Pengaturan Slide */
+    .slide {
+      position: absolute; top: 0; left: 0; height: 100vh; width: 100vw;
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center; padding: 30px; box-sizing: border-box;
+      transition: transform 1s cubic-bezier(0.65, 0, 0.35, 1), opacity 0.8s;
+      z-index: 1; opacity: 0; pointer-events: none;
+    }
+
+    .active { opacity: 1; transform: translateY(0); z-index: 10; pointer-events: auto; }
+    .hidden { opacity: 0; transform: translateY(100vh); }
+    .passed { opacity: 0; transform: translateY(-100vh); }
+
+    /* Elemen Visual */
+    .kitty-img { width: 140px; margin-bottom: 20px; animation: bounce 3s ease-in-out infinite; }
+    @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+    
+    h1 { font-family: 'Pacifico', cursive; color: var(--pink-main); font-size: 2.5rem; margin: 10px 0; }
+    p { font-size: 1.1rem; line-height: 1.6; max-width: 450px; color: #555; }
+    #teks-ketik { white-space: pre-wrap; text-align: left; background: rgba(255,255,255,0.5); padding: 15px; border-radius: 15px; }
+
+    .btn-next {
+      background: var(--white); color: var(--pink-main); border: 3px solid var(--pink-main);
+      padding: 15px 40px; border-radius: 50px; font-weight: bold; cursor: pointer;
+      font-size: 1.1rem; transition: 0.3s; margin-top: 20px;
+    }
+    .btn-next:hover { background: var(--pink-main); color: var(--white); transform: scale(1.05); }
+
+    /* EFEK TERBANG (DARI BAWAH KE ATAS) */
+    .fly-icon {
+      position: fixed; bottom: -50px; /* Mulai di luar layar bawah */
+      pointer-events: none; z-index: 100;
+      animation: moveUp 6s linear forwards;
+    }
+    @keyframes moveUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.7; }
+      80% { opacity: 0.7; }
+      100% { transform: translateY(-120vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body onload="mulaiEfek()">
+
+  <div class="story-container">
+    <div id="s1" class="slide active">
+      <img src="https://i.ibb.co.com/7dq1nbG4/1001819e53f22d7f795d8e177d1d82b5.jpg" class="kitty-img">
+      <h1>Halo Cantik! 🎀</h1>
+      <p>aku punya sesuatu yang spesial banget buat kamu. Coba klik tombol di bawah!</p>
+      <button class="btn-next" onclick="nextSlide(1)">Mulai Cerita 🎁</button>
+    </div>
+
+    <div id="s2" class="slide hidden">
+      <div style="font-size: 50px;">🎀</div>
+      <h1>For You...</h1>
+      <p id="teks-ketik"></p>
+      <button id="btn-ketik" class="btn-next" style="display:none;" onclick="nextSlide(2)">Lanjut? ❤️</button>
+    </div>
+
+    <div id="s3" class="slide hidden">
+      <img src="https://i.ibb.co.com/0RtQS6D1/IMG-20260208-WA0030.jpg" style="width:120px; margin-bottom:10px;">
+      <h1>I Love You! ❤️</h1>
+      <p>selamat ulang tahun ya kesayangannnyaa aku! semoga hari-harimu selalu penuh warna dan tawa. makasih udah selalu ada :>> ✨</p>
+      <p style="font-size: 0.8rem; opacity: 0.5;"></p>
+    </div>
+  </div>
+
+  <script>
+    function nextSlide(n) {
+      document.getElementById('s' + n).className = 'slide passed';
+      document.getElementById('s' + (n + 1)).className = 'slide active';
+      if (n === 1) { typeWriter(); }
+    }
+
+    function typeWriter() {
+      const teks = "selamat ulang tahun cantikk! 🎉\n\nmakasih udah jadi orang yang paling sabar dan luar biasa di hidupku. jangan pernah berubah ya, tetep jadi kamu yang gemesin ini... 🌸";
+      let i = 0;
+      function type() {
+        if (i < teks.length) {
+          document.getElementById('teks-ketik').innerHTML += teks.charAt(i);
+          i++; setTimeout(type, 50);
+        } else {
+          document.getElementById('btn-ketik').style.display = 'inline-block';
+        }
+      }
+      setTimeout(type, 800);
+    }
+
+    // FUNGSI EFEK TERBANG - DIJAMIN MUNCUL
+    function mulaiEfek() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.className = 'fly-icon';
+        heart.innerHTML = ['🎀','❤️','🌸','✨'][Math.floor(Math.random()*4)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 20) + "px";
+        heart.style.color = "#ff758c";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+      }, 400); // Muncul setiap 0.4 detik
+    }
+  </script>
+</body>
+</html>
